@@ -307,7 +307,7 @@
 /* ---------- Classwork ---------- */
 .cr-assign-form {
     display: grid;
-    grid-template-columns: 1fr 180px;
+    grid-template-columns: minmax(0, 1fr) 210px 160px;
     gap: 12px;
 }
 
@@ -365,6 +365,18 @@
 }
 
 .cr-assign-title { font-size: 17px; font-weight: 800; color: #3C3C3C; }
+.cr-type-tag {
+    display: inline-block;
+    font-size: 9.5px;
+    font-weight: 800;
+    letter-spacing: 0.6px;
+    text-transform: uppercase;
+    color: #1077A8;
+    background: #DDF4FF;
+    border-radius: 999px;
+    padding: 3px 8px;
+    margin-top: 4px;
+}
 .cr-due { font-size: 12.5px; font-weight: 700; color: #1CB0F6; margin-top: 4px; }
 .cr-due.late { color: #EA2B2B; }
 .cr-due.done { color: #58A700; }
@@ -392,9 +404,62 @@
 .cr-lessons li.done { border-color: #BDE98A; background: #F7FFEF; color: #3C3C3C; }
 .cr-lessons .icon { width: 18px; height: 18px; color: #AFAFAF; }
 .cr-lessons li.done .icon { color: #58CC02; }
-.cr-lesson-title { flex: 1; font-weight: 600; }
+.cr-lesson-title { flex: 1; font-weight: 600; overflow-wrap: anywhere; }
 .cr-lesson-mark { font-size: 10.5px; font-weight: 800; letter-spacing: 0.6px; color: #AFAFAF; }
 .cr-lessons li.done .cr-lesson-mark { color: #58A700; }
+
+.cr-task-num {
+    width: 22px;
+    height: 22px;
+    border-radius: 50%;
+    background: #EEF0F2;
+    color: #777;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 11px;
+    font-weight: 800;
+    flex: none;
+}
+
+.cr-task-btn {
+    border: 2px solid #D8D8D8;
+    background: #FFFFFF;
+    color: #555;
+    border-radius: 9px;
+    padding: 5px 9px;
+    font-family: inherit;
+    font-size: 10px;
+    font-weight: 800;
+    letter-spacing: 0.4px;
+    cursor: pointer;
+    flex: none;
+}
+
+.cr-task-btn.primary {
+    background: #0B8078;
+    border-color: #0B8078;
+    color: #FFFFFF;
+}
+
+.cr-task-btn:hover { border-color: #84D8FF; }
+.cr-task-btn:disabled { opacity: 0.6; cursor: default; }
+
+.cr-work-box {
+    margin-top: 12px;
+    padding-top: 12px;
+    border-top: 2px solid #F0F0F0;
+    display: grid;
+    gap: 8px;
+}
+
+.cr-work-status {
+    font-size: 13px;
+    font-weight: 800;
+    color: #58A700;
+}
+
+.cr-work-actions { margin-top: 2px; }
 
 .cr-progress-bar {
     height: 10px;

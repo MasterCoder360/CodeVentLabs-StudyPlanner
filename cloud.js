@@ -299,6 +299,14 @@ const CLOUD = (() => {
             return request('/api/assignments');
         },
 
+        /* Finish classwork in the classroom, or tick one task in a
+           planner task list. */
+        async completeAssignment(assignmentId, done, taskIndex) {
+            const body = { assignmentId, done: done !== false };
+            if (taskIndex !== undefined) body.taskIndex = taskIndex;
+            return request('/api/assignments/complete', { method: 'POST', body });
+        },
+
         /* A student's short note and link for one finished assignment. */
         async saveAssignmentNote(assignmentId, note, link) {
             return request('/api/assignments/note', {

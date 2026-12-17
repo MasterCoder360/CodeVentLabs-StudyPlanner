@@ -477,10 +477,10 @@ function teacherClasswork() {
     const card = el('div', 'cr-card');
     card.appendChild(el('h2', '', editing ? 'Edit classwork' : 'Give classwork'));
     card.appendChild(el('p', 'cr-subtext',
-        'Pick lessons from the CodeVent Labs courses. Students in this class see it on their Classwork tab.'));
+        'Pick lessons from the CodeVent Labs courses, or make a planner task checklist. Students can finish both inside the classroom.'));
 
     const form = el('div', 'cr-assign-form');
-    const titleField = el('div', 'cr-field');
+    const titleField = el('div', 'cr-field cr-title-field');
     const titleLabel = el('label', '', 'Title');
     const titleInput = document.createElement('input');
     titleInput.className = 'cr-input';
@@ -489,6 +489,22 @@ function teacherClasswork() {
     titleInput.value = editing ? editing.title : '';
     titleField.appendChild(titleLabel);
     titleField.appendChild(titleInput);
+
+    const kindField = el('div', 'cr-field');
+    kindField.appendChild(el('label', '', 'Type'));
+    const kindSelect = document.createElement('select');
+    kindSelect.className = 'cr-select';
+    [
+        ['classwork', 'Lessons from Courses'],
+        ['planner', 'Planner task checklist'],
+    ].forEach(([value, label]) => {
+        const option = document.createElement('option');
+        option.value = value;
+        option.textContent = label;
+        kindSelect.appendChild(option);
+    });
+    kindSelect.value = editing && editing.kind === 'planner' ? 'planner' : 'classwork';
+    kindField.appendChild(kindSelect);
 
     const dueField = el('div', 'cr-field');
     dueField.appendChild(el('label', '', 'Due date (optional)'));
@@ -517,16 +533,44 @@ function teacherClasswork() {
     pickerField.appendChild(el('label', '', 'Lessons'));
     pickerField.appendChild(lessonPicker(editing ? editing.lessonIds : []));
 
+    const tasksField = el('div', 'cr-field cr-full');
+    tasksField.appendChild(el('label', '', 'Planner tasks (one per line)'));
+    const tasksInput = document.createElement('textarea');
+    tasksInput.className = 'cr-textarea';
+    tasksInput.rows = 4;
+    tasksInput.placeholder = 'Make a study plan for the test\nStudy 20 minutes a day\nReview your notes';
+    tasksInput.value = editing && Array.isArray(editing.tasks) ? editing.tasks.join('\n') : '';
+    tasksField.appendChild(tasksInput);
+
+    function syncKindFields() {
+        const planner = kindSelect.value === 'planner';
+        pickerField.hidden = planner;
+        tasksField.hidden = !planner;
+    }
+    kindSelect.addEventListener('change', syncKindFields);
+    syncKindFields();
+
     const actionsField = el('div', 'cr-full cr-assign-actions');
     const saveBtn = button(editing ? 'SAVE CHANGES' : 'GIVE CLASSWORK', 'btn-primary cr-btn-small', async () => {
         const title = titleInput.value.trim();
-        const checked = Array.from(form.querySelectorAll('.cr-picker input[type="checkbox"]:checked')).map(box => box.value);
+        const kind = kindSelect.value === 'planner' ? 'planner' : 'classwork';
+        const checked = kind === 'planner'
+            ? []
+            : Array.from(form.querySelectorAll('.cr-picker input[type="checkbox"]:checked')).map(box => box.value);
+        const tasks = kind === 'planner'
+            ? tasksInput.value.split('\n').map(line => line.trim()).filter(Boolean)
+            : [];
         if (!title) {
             showError('Give the classwork a title.');
             titleInput.focus();
             return;
         }
-        if (!checked.length) {
+        if (kind === 'planner' && !tasks.length) {
+            showError('Add at least one planner task.');
+            tasksInput.focus();
+            return;
+        }
+        if (kind === 'classwork' && !checked.length) {
             showError('Pick at least one lesson.');
             return;
         }
@@ -540,8 +584,10 @@ function teacherClasswork() {
                     assignmentId: editing.id,
                     classId: selectedClassId,
                     title,
+                    kind,
                     notes: notesInput.value,
                     lessonIds: checked,
+                    tasks,
                     dueAt,
                 });
                 editingAssignment = null;
@@ -549,8 +595,10 @@ function teacherClasswork() {
                 await CLOUD.createAssignment({
                     classId: selectedClassId,
                     title,
+                    kind,
                     notes: notesInput.value,
                     lessonIds: checked,
+                    tasks,
                     dueAt,
                 });
             }
@@ -570,9 +618,11 @@ function teacherClasswork() {
     }
 
     form.appendChild(titleField);
+    form.appendChild(kindField);
     form.appendChild(dueField);
     form.appendChild(notesField);
     form.appendChild(pickerField);
+    form.appendChild(tasksField);
     form.appendChild(actionsField);
     card.appendChild(form);
     wrap.appendChild(card);
@@ -589,6 +639,7 @@ function teacherClasswork() {
         const head = el('div', 'cr-assign-head');
         const info = el('div');
         info.appendChild(el('div', 'cr-assign-title', row.title));
+        info.appendChild(el('div', 'cr-type-tag', row.kind === 'planner' ? 'PLANNER TASKS' : 'LESSONS FROM COURSES'));
         const due = dueInfo(row);
         info.appendChild(el('div', 'cr-due' + due.cls, due.text));
         head.appendChild(info);
@@ -614,14 +665,24 @@ function teacherClasswork() {
         if (row.notes) item.appendChild(el('p', 'cr-notes', row.notes));
 
         const lessons = el('ul', 'cr-lessons');
-        (row.lessonIds || []).forEach(id => {
-            const li = el('li');
-            const ic = document.createElement('span');
-            ic.appendChild(iconEl('book'));
-            li.appendChild(ic);
-            li.appendChild(el('span', 'cr-lesson-title', lessonTitle(id)));
-            lessons.appendChild(li);
-        });
+        if (row.kind === 'planner') {
+            (row.tasks || []).forEach((task, index) => {
+                const li = el('li');
+                const number = el('span', 'cr-task-num', String(index + 1));
+                li.appendChild(number);
+                li.appendChild(el('span', 'cr-lesson-title', task));
+                lessons.appendChild(li);
+            });
+        } else {
+            (row.lessonIds || []).forEach(id => {
+                const li = el('li');
+                const ic = document.createElement('span');
+                ic.appendChild(iconEl('book'));
+                li.appendChild(ic);
+                li.appendChild(el('span', 'cr-lesson-title', lessonTitle(id)));
+                lessons.appendChild(li);
+            });
+        }
         item.appendChild(lessons);
 
         const students = row.students || [];
@@ -642,8 +703,17 @@ function teacherClasswork() {
             students.forEach(student => {
                 const line = el('div', 'cr-student-row');
                 line.appendChild(el('strong', '', student.name || 'Student'));
-                const status = el('span', student.complete ? 'ok' : '',
-                    student.complete ? 'DONE' : `${student.done} of ${student.total}`);
+                let statusText;
+                if (student.complete) {
+                    statusText = row.kind === 'planner'
+                        ? 'DONE · CLASSROOM'
+                        : (student.source === 'courses' ? 'DONE · COURSES' : 'DONE · CLASSROOM');
+                } else if (row.kind === 'planner') {
+                    statusText = `${student.done} of ${student.total} tasks`;
+                } else {
+                    statusText = `${student.done} of ${student.total} lessons`;
+                }
+                const status = el('span', student.complete ? 'ok' : '', statusText);
                 line.appendChild(status);
                 if (student.note || student.link) {
                     const note = el('div', 'cr-note-box');
@@ -880,10 +950,12 @@ function studentClasswork() {
     }
 
     studentAssignments.forEach(row => {
+        const isPlanner = row.kind === 'planner';
         const item = el('div', 'cr-assign-card');
         const head = el('div', 'cr-assign-head');
         const info = el('div');
         info.appendChild(el('div', 'cr-assign-title', row.title));
+        info.appendChild(el('div', 'cr-type-tag', isPlanner ? 'PLANNER TASKS' : 'LESSONS FROM COURSES'));
         const due = dueInfo(row);
         info.appendChild(el('div', 'cr-due' + due.cls, due.text));
         head.appendChild(info);
@@ -893,26 +965,101 @@ function studentClasswork() {
 
         if (row.notes) item.appendChild(el('p', 'cr-notes', row.notes));
 
-        const doneIds = Array.isArray(row.doneIds) ? row.doneIds : [];
-        const lessons = el('ul', 'cr-lessons');
-        (row.lessonIds || []).forEach(id => {
-            const done = doneIds.includes(id);
-            const li = el('li', done ? 'done' : '');
-            const ic = document.createElement('span');
-            ic.appendChild(iconEl(done ? 'check' : 'book'));
-            li.appendChild(ic);
-            li.appendChild(el('span', 'cr-lesson-title', lessonTitle(id)));
-            li.appendChild(el('span', 'cr-lesson-mark', done ? 'DONE' : 'TO DO'));
-            lessons.appendChild(li);
-        });
-        item.appendChild(lessons);
+        const pct = row.done ? 100 : (row.total ? Math.round((row.doneCount / row.total) * 100) : 0);
 
-        const pct = row.total ? Math.round((row.doneCount / row.total) * 100) : 0;
-        const bar = el('div', 'cr-progress-bar');
-        const fill = el('span', '');
-        fill.style.width = pct + '%';
-        bar.appendChild(fill);
-        item.appendChild(bar);
+        if (isPlanner) {
+            const doneTasks = Array.isArray(row.doneTasks) ? row.doneTasks : [];
+            const tasks = el('ul', 'cr-lessons cr-task-list');
+            (row.tasks || []).forEach((task, index) => {
+                const done = doneTasks.includes(index);
+                const li = el('li', done ? 'done' : '');
+                const ic = document.createElement('span');
+                ic.appendChild(iconEl(done ? 'check' : 'book'));
+                li.appendChild(ic);
+                li.appendChild(el('span', 'cr-lesson-title', task));
+                const tick = button(done ? 'UNDO' : 'MARK DONE', 'cr-task-btn' + (done ? '' : ' primary'), async () => {
+                    tick.disabled = true;
+                    hideError();
+                    try {
+                        await CLOUD.completeAssignment(row.id, !done, index);
+                        await refreshStudentClasswork();
+                    } catch (err) {
+                        showError(err.message || 'Could not save that task.');
+                        tick.disabled = false;
+                    }
+                });
+                li.appendChild(tick);
+                tasks.appendChild(li);
+            });
+            item.appendChild(tasks);
+            const bar = el('div', 'cr-progress-bar');
+            const fill = el('span', '');
+            fill.style.width = pct + '%';
+            bar.appendChild(fill);
+            item.appendChild(bar);
+            if (!row.done) {
+                item.appendChild(el('p', 'cr-progress-text',
+                    `${row.doneCount} of ${row.total} tasks done. Tick each task here in the classroom.`));
+            }
+        } else {
+            const doneIds = Array.isArray(row.doneIds) ? row.doneIds : [];
+            const lessons = el('ul', 'cr-lessons');
+            (row.lessonIds || []).forEach(id => {
+                const done = doneIds.includes(id);
+                const li = el('li', done ? 'done' : '');
+                const ic = document.createElement('span');
+                ic.appendChild(iconEl(done ? 'check' : 'book'));
+                li.appendChild(ic);
+                li.appendChild(el('span', 'cr-lesson-title', lessonTitle(id)));
+                li.appendChild(el('span', 'cr-lesson-mark', done ? 'DONE' : 'TO DO'));
+                lessons.appendChild(li);
+            });
+            item.appendChild(lessons);
+            const bar = el('div', 'cr-progress-bar');
+            const fill = el('span', '');
+            fill.style.width = pct + '%';
+            bar.appendChild(fill);
+            item.appendChild(bar);
+
+            const work = el('div', 'cr-work-box');
+            if (row.done) {
+                work.appendChild(el('div', 'cr-work-status done',
+                    row.source === 'courses' ? '✓ Done on Courses' : '✓ Done in Classroom'));
+                if (row.source === 'classroom') {
+                    work.appendChild(button('MARK AS NOT DONE', 'btn-secondary cr-btn-small', async () => {
+                        if (!window.confirm('Mark this classwork as not done?')) return;
+                        hideError();
+                        try {
+                            await CLOUD.completeAssignment(row.id, false);
+                            await refreshStudentClasswork();
+                        } catch (err) {
+                            showError(err.message || 'Could not change your classwork.');
+                        }
+                    }));
+                }
+            } else {
+                work.appendChild(el('p', 'cr-progress-text',
+                    `${row.doneCount} of ${row.total} lessons done. You can finish here in Classroom or on Courses.`));
+                const rowEl = el('div', 'cr-inline-form cr-work-actions');
+                const doneBtn = button('MARK AS DONE', 'btn-primary cr-btn-small', async () => {
+                    doneBtn.disabled = true;
+                    doneBtn.textContent = 'SAVING…';
+                    hideError();
+                    try {
+                        await CLOUD.completeAssignment(row.id, true);
+                        await refreshStudentClasswork();
+                    } catch (err) {
+                        showError(err.message || 'Could not mark that work done.');
+                        doneBtn.disabled = false;
+                        doneBtn.textContent = 'MARK AS DONE';
+                    }
+                });
+                rowEl.appendChild(doneBtn);
+                rowEl.appendChild(link('OPEN COURSES', 'https://courses.labs.cosmospark.org/', 'btn-secondary cr-btn-small'));
+                work.appendChild(rowEl);
+            }
+            item.appendChild(work);
+        }
 
         if (row.done) {
             const form = el('div', 'cr-note-form');
@@ -964,13 +1111,6 @@ function studentClasswork() {
             rowEl.appendChild(saveNote);
             form.appendChild(rowEl);
             item.appendChild(form);
-        } else {
-            const rowEl = el('div', 'cr-inline-form');
-            rowEl.style.marginTop = '12px';
-            rowEl.appendChild(el('p', 'cr-progress-text',
-                `${row.doneCount} of ${row.total} lessons done. Finish the lessons on the Courses site; your progress comes here.`));
-            rowEl.appendChild(link('OPEN COURSES', 'https://courses.labs.cosmospark.org/', 'btn-secondary cr-btn-small'));
-            item.appendChild(rowEl);
         }
         wrap.appendChild(item);
     });

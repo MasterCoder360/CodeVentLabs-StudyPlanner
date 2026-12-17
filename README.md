@@ -17,7 +17,7 @@ Deep links such as `/stats` use `404.html`, which is a copy of `planner.html`.
 
 - **Teacher mode** — an account set to Teacher by the owner gets classes, a class code, a stream, classwork, a people list with each student's planner use, a class leaderboard, and the Planner tab.
 - **Stream** — teachers post announcements and delete them. Students read them.
-- **Classwork** — teachers give classwork with a title, instructions, due date and lessons from the course catalog. They see each student's progress and any note or link the student adds when finished. Students see their classwork, lesson progress and can add a note or link after finishing.
+- **Classwork** — teachers give either a set of lessons from the course catalog or a planner task checklist, with a title, instructions and due date. Students can finish classwork and tick planner tasks inside the classroom, or finish lessons on Courses. They can add a note or link when finished. Teachers see each student's progress, where the work was done (Classroom or Courses), planner task ticks and any note or link.
 - **People** — students see their teacher and classmates. Teachers see each student's lessons, accuracy, planned sessions and last plan save.
 - **Join a class** — a learner types the class code on the Classroom page to join. The Worker sets the account to Student and links it to the class.
 - **Mode** — the owner changes roles on `admin.html`. Other accounts see “Admins only”.
@@ -42,7 +42,7 @@ The site calls the CodeVent Labs accounts Worker at `https://codevent-labs-accou
 - `GET /api/planner` and `PUT /api/planner` — read and save the plan for the signed-in account.
 - **Sync rule** — the last save wins. The cloud copy is checked before the planner starts; local changes are sent after a short pause. A pill in the corner shows the state.
 
-The site needs these Worker routes (Worker version 14 or newer in the courses repository): `/api/planner`, `/api/classmates`, the teacher/class/classwork/announcement routes, `/api/admin/role` and the admin overview with planner totals.
+The site needs these Worker routes (Worker version 15 or newer in the courses repository): `/api/planner`, `/api/classmates`, the teacher/class/classwork/announcement routes, `/api/assignments/complete`, `/api/admin/role` and the admin overview with planner totals.
 
 When the site is hosted on a new domain, that origin must be allowed by the Worker in `cloud/lib/http.js` of the CodeVent Labs courses repository.
 
