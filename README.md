@@ -42,7 +42,7 @@ The site calls the CodeVent Labs accounts Worker at `https://codevent-labs-accou
 - `GET /api/planner` and `PUT /api/planner` — read and save the plan for the signed-in account.
 - **Sync rule** — the last save wins. The cloud copy is checked before the planner starts; local changes are sent after a short pause. A pill in the corner shows the state.
 
-The site needs these Worker routes (Worker version 15 or newer in the courses repository): `/api/planner`, `/api/classmates`, the teacher/class/classwork/announcement routes, `/api/assignments/complete`, `/api/admin/role` and the admin overview with planner totals.
+The site needs these Worker routes (Worker version 16 or newer in the courses repository): `/api/planner`, `/api/classmates`, the teacher/class/classwork/announcement routes, `/api/assignments/complete`, `/api/admin/role` and the admin overview with planner totals.
 
 When the site is hosted on a new domain, that origin must be allowed by the Worker in `cloud/lib/http.js` of the CodeVent Labs courses repository.
 
