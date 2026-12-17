@@ -1,0 +1,42 @@
+/* Sync pill on the Study Planner page: shows the account save state. */
+
+.cvl-sync-pill {
+    position: fixed;
+    right: 16px;
+    bottom: 16px;
+    z-index: 900;
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    padding: 9px 14px;
+    border-radius: 999px;
+    border: 2px solid #E5E5E5;
+    background: #FFFFFF;
+    color: #555;
+    font-family: Inter, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Oxygen, Ubuntu, Cantarell, sans-serif;
+    font-size: 12.5px;
+    font-weight: 700;
+    text-decoration: none;
+    box-shadow: 0 4px 14px rgba(0, 0, 0, 0.12);
+}
+
+.cvl-sync-pill:hover { border-color: #1CB0F6; color: #1077A8; }
+
+.cvl-sync-dot {
+    width: 9px;
+    height: 9px;
+    border-radius: 50%;
+    background: #AFAFAF;
+    flex: none;
+}
+
+.cvl-sync-pill[data-state="saved"] .cvl-sync-dot { background: #58CC02; }
+.cvl-sync-pill[data-state="saving"] .cvl-sync-dot,
+.cvl-sync-pill[data-state="checking"] .cvl-sync-dot { background: #F5A623; }
+.cvl-sync-pill[data-state="signed-out"] .cvl-sync-dot { background: #1CB0F6; }
+.cvl-sync-pill[data-state="error"] .cvl-sync-dot { background: #EA2B2B; }
+.cvl-sync-pill[data-state="error"] { border-color: #FFB4B6; color: #B32626; }
+
+@media print {
+    .cvl-sync-pill { display: none !important; }
+}

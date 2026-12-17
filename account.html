@@ -1,0 +1,225 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Account | CodeVent Labs Study Planner</title>
+    <meta name="description" content="Sign in to your CodeVent Labs account to save your Study Planner plan to the cloud and open it on every device.">
+    <link rel="icon" href="favicon.ico" sizes="any">
+    <link rel="icon" href="favicon.svg" type="image/svg+xml">
+    <link rel="apple-touch-icon" href="apple-touch-icon.png">
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet" />
+    <link rel="stylesheet" href="navbar.css">
+    <link rel="stylesheet" href="account.css">
+    <link rel="stylesheet" href="admin.css">
+    <link rel="stylesheet" href="pages.css">
+</head>
+<body class="account-page">
+
+    <!-- ===== CodeVent Labs navbar ===== -->
+    <nav class="cvl-navbar" id="cvlNavbar" aria-label="CodeVent Labs">
+        <div class="cvl-navbar-inner">
+            <div class="cvl-nav-left">
+                <a href="https://labs.cosmospark.org" class="cvl-nav-link">Home</a>
+                <a href="https://courses.labs.cosmospark.org/" class="cvl-nav-link">Courses</a>
+                <a href="https://courses.labs.cosmospark.org/install.html" class="cvl-nav-link">Install</a>
+                <a href="https://courses.labs.cosmospark.org/city.html" class="cvl-nav-link">City</a>
+                <a href="https://labs.cosmospark.org" class="cvl-nav-link">View More</a>
+                <a href="https://labs.cosmospark.org" class="cvl-nav-link">Our Goal</a>
+            </div>
+
+            <div class="cvl-logo">
+                <a href="/" aria-label="Study Planner home">
+                    <img src="navlogo.png" alt="CodeVent Labs" class="cvl-logo-default" id="cvlLogoDefault" />
+                    <img src="navlogo2.png" alt="CodeVent Labs" class="cvl-logo-scrolled" id="cvlLogoScrolled" />
+                </a>
+            </div>
+
+            <div class="cvl-nav-right">
+                <a href="account.html" class="cvl-icon-btn nav-admin active" aria-label="Account" title="Account">
+                    <svg viewBox="0 0 24 24" aria-hidden="true">
+                        <path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"></path>
+                        <circle cx="12" cy="7" r="4"></circle>
+                    </svg>
+                </a>
+                <a href="admin.html" class="cvl-icon-btn nav-admin" aria-label="Admin" title="Admin">
+                    <svg viewBox="0 0 24 24" aria-hidden="true">
+                        <path d="M20 13c0 5-3.5 7.5-7.66 8.95a1 1 0 0 1-.67-.01C7.5 20.5 4 18 4 13V6a1 1 0 0 1 1-1c2 0 4.5-1.2 6.24-2.72a1.17 1.17 0 0 1 1.52 0C14.51 3.81 17 5 19 5a1 1 0 0 1 1 1z"></path>
+                        <path d="m9 12 2 2 4-4"></path>
+                    </svg>
+                </a>
+                <div class="cvl-cart-wrapper">
+                    <button class="cvl-icon-btn" type="button" aria-label="Cart" title="Cart">
+                        <svg viewBox="0 0 24 24" aria-hidden="true">
+                            <circle cx="9" cy="21" r="1"></circle>
+                            <circle cx="20" cy="21" r="1"></circle>
+                            <path d="M1 1h4l2.68 13.39a2 2 0 0 0 2 1.61h9.72a2 2 0 0 0 2-1.61L23 6H6"></path>
+                        </svg>
+                    </button>
+                    <span class="cvl-cart-count">0</span>
+                </div>
+            </div>
+        </div>
+    </nav>
+
+    <main class="account-wrap">
+
+        <header class="account-hero">
+            <div class="account-hero-icon" data-icon="user"></div>
+            <h1>Your account</h1>
+            <p>Sign in with your CodeVent Labs account so your study plan is saved to the cloud and opens on every device.</p>
+        </header>
+
+        <!-- ===== SIGNED OUT: sign in / create account ===== -->
+        <section class="account-panel" id="signedOut">
+            <form class="account-card" id="authForm" novalidate>
+                <div class="auth-tabs" role="tablist" aria-label="Sign in or create an account">
+                    <button type="button" class="auth-tab active" id="tabLogin" role="tab"
+                            aria-selected="true" data-mode="login">SIGN IN</button>
+                    <button type="button" class="auth-tab" id="tabSignup" role="tab"
+                            aria-selected="false" data-mode="signup">CREATE ACCOUNT</button>
+                </div>
+
+                <div class="field" id="nameField" hidden>
+                    <label for="authName">Name</label>
+                    <input id="authName" name="name" type="text" autocomplete="name"
+                           placeholder="Ada Lovelace" maxlength="40">
+                </div>
+
+                <div class="field">
+                    <label for="authEmail">Email</label>
+                    <input id="authEmail" name="email" type="email" autocomplete="email"
+                           placeholder="you@example.com" maxlength="254" required>
+                </div>
+
+                <div class="field" id="passwordField">
+                    <label for="authPassword">Password</label>
+                    <div class="field-inline">
+                        <input id="authPassword" name="password" type="password"
+                               autocomplete="current-password" placeholder="At least 8 characters"
+                               maxlength="200" required>
+                        <button type="button" class="field-eye" id="authEye" aria-label="Show password"
+                                title="Show password"></button>
+                    </div>
+                </div>
+
+                <p class="field-link" id="forgotWrap">
+                    <button type="button" class="link-button" id="forgotBtn">Forgot your password?</button>
+                </p>
+
+                <p class="form-error" id="authError" role="alert" hidden></p>
+                <div class="auth-notice" id="authNotice" role="status" hidden></div>
+
+                <button type="submit" class="btn-primary auth-submit" id="authSubmit">SIGN IN</button>
+
+                <div class="auth-social" id="authSocial" hidden>
+                    <p class="auth-divider"><span>or</span></p>
+                    <div class="social-buttons" id="socialButtons"></div>
+                </div>
+
+                <p class="auth-note" id="authNote">
+                    New here? Choose <strong>Create account</strong> and your study plan on this
+                    device comes with you.
+                </p>
+            </form>
+
+            <aside class="account-aside">
+                <h2>What gets saved</h2>
+                <ul class="perk-list">
+                    <li><span data-icon="book"></span> Your sessions and tests on every day</li>
+                    <li><span data-icon="calculator"></span> Your subjects and focus settings</li>
+                    <li><span data-icon="refresh-cw"></span> The same plan on every device</li>
+                </ul>
+                <p class="aside-note">
+                    <span data-icon="shield-check"></span>
+                    One CodeVent Labs account works on the courses site and here. Only you can read your plan.
+                </p>
+            </aside>
+        </section>
+
+        <!-- ===== RESET PASSWORD (from an emailed link) ===== -->
+        <section class="account-panel hidden" id="resetPanel">
+            <form class="account-card reset-card" id="resetForm" novalidate>
+                <h2 class="card-title">Choose a new password</h2>
+                <p class="reset-intro">Your reset link works once. Pick a password with at least 8 characters.</p>
+
+                <div class="field">
+                    <label for="resetPassword">New password</label>
+                    <input id="resetPassword" type="password" autocomplete="new-password"
+                           placeholder="At least 8 characters" maxlength="200" required>
+                </div>
+
+                <div class="field">
+                    <label for="resetPassword2">Repeat it</label>
+                    <input id="resetPassword2" type="password" autocomplete="new-password"
+                           placeholder="Same password again" maxlength="200" required>
+                </div>
+
+                <p class="form-error" id="resetError" role="alert" hidden></p>
+
+                <button type="submit" class="btn-primary auth-submit" id="resetSubmit">SAVE AND SIGN IN</button>
+
+                <p class="auth-note">
+                    <a href="account.html" id="resetCancel">Back to sign in</a>
+                </p>
+            </form>
+        </section>
+
+        <!-- ===== SIGNED IN ===== -->
+        <section class="account-panel hidden" id="signedIn">
+            <div class="verify-banner" id="verifyBanner" hidden>
+                <span class="verify-banner-icon" data-icon="mail"></span>
+                <p id="verifyText">Confirm your email address so we can help you recover your account.</p>
+                <button type="button" class="btn-secondary" id="verifyResend">SEND LINK</button>
+            </div>
+
+            <div class="profile-card">
+                <div class="profile-avatar" data-icon="user"></div>
+                <div class="profile-text">
+                    <h2 id="profileName">Learner</h2>
+                    <p id="profileEmail"></p>
+                    <p class="profile-since" id="profileSince"></p>
+                    <p class="profile-badges" id="profileBadges"></p>
+                </div>
+                <a class="btn-secondary admin-link" id="adminLink" href="admin.html" hidden>
+                    <span data-icon="shield-check"></span> ADMIN
+                </a>
+                <button type="button" class="btn-secondary" id="signOut">
+                    <span data-icon="log-out"></span> SIGN OUT
+                </button>
+            </div>
+
+            <div class="account-card">
+                <h2 class="card-title">Your study plan</h2>
+                <div class="account-stats" id="accountStats"></div>
+
+                <p class="sync-line" id="syncLine">
+                    <span data-icon="cloud-check"></span>
+                    <span id="syncText">Saved to the cloud</span>
+                </p>
+
+                <p class="auth-note">
+                    <a href="/">Open the Study Planner</a>
+                </p>
+            </div>
+        </section>
+
+        <p class="account-loading" id="accountLoading" hidden>
+            <span data-icon="loader-circle"></span> Checking your account…
+        </p>
+    </main>
+
+    <!-- ===== CodeVent Labs footer ===== -->
+    <footer class="cvl-footer">
+        <p>CodeVent Labs · <a href="https://labs.cosmospark.org">labs.cosmospark.org</a> · <a href="account.html">Account</a> · <a href="admin.html">Admin</a> · <a href="https://courses.labs.cosmospark.org/install.html">Install the app</a></p>
+    </footer>
+
+    <script src="icons.js"></script>
+    <script src="navbar.js"></script>
+    <script src="cloud.js"></script>
+    <script src="planner-sync.js"></script>
+    <script src="account.js"></script>
+</body>
+</html>

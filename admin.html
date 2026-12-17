@@ -1,0 +1,195 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Admin | CodeVent Labs Study Planner</title>
+    <meta name="description" content="Owner dashboard for CodeVent Labs accounts and Study Planner plans.">
+    <meta name="robots" content="noindex, nofollow">
+    <link rel="icon" href="favicon.ico" sizes="any">
+    <link rel="icon" href="favicon.svg" type="image/svg+xml">
+    <link rel="apple-touch-icon" href="apple-touch-icon.png">
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet" />
+    <link rel="stylesheet" href="navbar.css">
+    <link rel="stylesheet" href="account.css">
+    <link rel="stylesheet" href="admin.css">
+    <link rel="stylesheet" href="pages.css">
+</head>
+<body class="account-page admin-page">
+
+    <!-- ===== CodeVent Labs navbar ===== -->
+    <nav class="cvl-navbar" id="cvlNavbar" aria-label="CodeVent Labs">
+        <div class="cvl-navbar-inner">
+            <div class="cvl-nav-left">
+                <a href="https://labs.cosmospark.org" class="cvl-nav-link">Home</a>
+                <a href="https://courses.labs.cosmospark.org/" class="cvl-nav-link">Courses</a>
+                <a href="https://courses.labs.cosmospark.org/install.html" class="cvl-nav-link">Install</a>
+                <a href="https://courses.labs.cosmospark.org/city.html" class="cvl-nav-link">City</a>
+                <a href="https://labs.cosmospark.org" class="cvl-nav-link">View More</a>
+                <a href="https://labs.cosmospark.org" class="cvl-nav-link">Our Goal</a>
+            </div>
+
+            <div class="cvl-logo">
+                <a href="/" aria-label="Study Planner home">
+                    <img src="navlogo.png" alt="CodeVent Labs" class="cvl-logo-default" id="cvlLogoDefault" />
+                    <img src="navlogo2.png" alt="CodeVent Labs" class="cvl-logo-scrolled" id="cvlLogoScrolled" />
+                </a>
+            </div>
+
+            <div class="cvl-nav-right">
+                <a href="account.html" class="cvl-icon-btn" aria-label="Account" title="Account">
+                    <svg viewBox="0 0 24 24" aria-hidden="true">
+                        <path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"></path>
+                        <circle cx="12" cy="7" r="4"></circle>
+                    </svg>
+                </a>
+                <a href="admin.html" class="cvl-icon-btn nav-admin active" aria-label="Admin" title="Admin">
+                    <svg viewBox="0 0 24 24" aria-hidden="true">
+                        <path d="M20 13c0 5-3.5 7.5-7.66 8.95a1 1 0 0 1-.67-.01C7.5 20.5 4 18 4 13V6a1 1 0 0 1 1-1c2 0 4.5-1.2 6.24-2.72a1.17 1.17 0 0 1 1.52 0C14.51 3.81 17 5 19 5a1 1 0 0 1 1 1z"></path>
+                        <path d="m9 12 2 2 4-4"></path>
+                    </svg>
+                </a>
+                <div class="cvl-cart-wrapper">
+                    <button class="cvl-icon-btn" type="button" aria-label="Cart" title="Cart">
+                        <svg viewBox="0 0 24 24" aria-hidden="true">
+                            <circle cx="9" cy="21" r="1"></circle>
+                            <circle cx="20" cy="21" r="1"></circle>
+                            <path d="M1 1h4l2.68 13.39a2 2 0 0 0 2 1.61h9.72a2 2 0 0 0 2-1.61L23 6H6"></path>
+                        </svg>
+                    </button>
+                    <span class="cvl-cart-count">0</span>
+                </div>
+            </div>
+        </div>
+    </nav>
+
+    <main class="account-wrap admin-wrap">
+
+        <header class="account-hero">
+            <div class="account-hero-icon" data-icon="shield-check"></div>
+            <h1>Admin</h1>
+            <p>Accounts, sign-ups and study plans across CodeVent Labs.</p>
+        </header>
+
+        <p class="account-loading" id="adminLoading">
+            <span data-icon="loader-circle"></span> Checking your account…
+        </p>
+
+        <!-- ===== NOT THE OWNER ===== -->
+        <section class="account-panel hidden" id="adminDenied">
+            <div class="account-card admin-denied">
+                <div class="admin-denied-icon" data-icon="lock"></div>
+                <h2 class="card-title" id="deniedTitle">Admins only</h2>
+                <p class="admin-denied-text" id="deniedText">
+                    This page belongs to the site owner. Sign in with that account to see it.
+                </p>
+                <p class="admin-denied-actions">
+                    <a class="btn-primary" id="deniedAction" href="account.html">SIGN IN</a>
+                    <a class="admin-plain-link" href="/">Back to the Study Planner</a>
+                </p>
+            </div>
+        </section>
+
+        <!-- ===== THE OWNER ===== -->
+        <section class="account-panel hidden" id="adminPanel">
+            <div class="account-card">
+                <div class="admin-bar">
+                    <div>
+                        <h2 class="card-title">Overview</h2>
+                        <p class="admin-sub" id="adminSub"></p>
+                    </div>
+                    <button type="button" class="btn-secondary admin-refresh" id="adminRefresh">
+                        <span data-icon="refresh-cw"></span> REFRESH
+                    </button>
+                </div>
+                <div class="admin-stats" id="adminStats"></div>
+            </div>
+
+            <div class="account-card">
+                <div class="admin-bar">
+                    <div>
+                        <h2 class="card-title">Accounts</h2>
+                        <p class="admin-sub" id="adminCount"></p>
+                    </div>
+                    <input class="admin-search" id="adminSearch" type="search"
+                           placeholder="Search name or email" aria-label="Search accounts"
+                           autocomplete="off" spellcheck="false">
+                </div>
+
+                <div class="admin-table-wrap">
+                    <table class="admin-table">
+                        <thead>
+                            <tr>
+                                <th scope="col">Learner</th>
+                                <th scope="col">Joined</th>
+                                <th scope="col">Study plan</th>
+                                <th scope="col" class="num">Subjects</th>
+                                <th scope="col">Plan saved</th>
+                                <th scope="col">Status</th>
+                                <th scope="col">EDU role</th>
+                                <th scope="col">Give / take</th>
+                            </tr>
+                        </thead>
+                        <tbody id="adminRows"></tbody>
+                    </table>
+                </div>
+
+                <p class="admin-empty" id="adminEmpty" hidden>No accounts match that search.</p>
+                <p class="admin-foot" id="adminFoot"></p>
+            </div>
+
+            <div class="account-card">
+                <div class="admin-bar">
+                    <div>
+                        <h2 class="card-title">Messages</h2>
+                        <p class="admin-sub">A message you send opens in a big pop-up when that account next opens the courses page. Replies from accounts show here.</p>
+                    </div>
+                    <button type="button" class="btn-secondary admin-refresh" id="adminMessagesRefresh">
+                        <span data-icon="refresh-cw"></span> REFRESH
+                    </button>
+                </div>
+
+                <div class="admin-messages" id="adminMessages"></div>
+                <p class="admin-empty" id="adminMessagesEmpty" hidden>No messages yet. Use the MESSAGE button on an account to send one.</p>
+            </div>
+
+            <p class="account-back">
+                <a href="account.html">Your own account</a> · <a href="/">Study Planner</a>
+            </p>
+        </section>
+
+        <p class="form-error admin-error" id="adminError" role="alert" hidden></p>
+    </main>
+
+    <!-- ===== SEND A MESSAGE MODAL (owner only; driven by admin.js) ===== -->
+    <div class="modal-overlay hidden" id="composeModal" role="dialog" aria-modal="true" aria-labelledby="composeTitle">
+        <div class="modal admin-compose">
+            <button type="button" class="modal-close" id="composeClose" aria-label="Close">&times;</button>
+            <h3 id="composeTitle">Send a message</h3>
+            <p class="admin-compose-to" id="composeTo"></p>
+            <form id="composeForm" novalidate>
+                <label class="admin-compose-label" for="composeText">Message</label>
+                <textarea class="admin-compose-text" id="composeText" maxlength="2000" rows="5"
+                          placeholder="Write the message this account will see when they open the site…"></textarea>
+                <p class="form-error" id="composeError" role="alert" hidden></p>
+                <div class="modal-actions admin-compose-actions">
+                    <button type="button" class="btn-secondary" id="composeCancel">CANCEL</button>
+                    <button type="submit" class="btn-primary" id="composeSend">SEND</button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <!-- ===== CodeVent Labs footer ===== -->
+    <footer class="cvl-footer">
+        <p>CodeVent Labs · <a href="https://labs.cosmospark.org">labs.cosmospark.org</a> · <a href="account.html">Account</a> · <a href="admin.html">Admin</a> · <a href="https://courses.labs.cosmospark.org/install.html">Install the app</a></p>
+    </footer>
+
+    <script src="icons.js"></script>
+    <script src="navbar.js"></script>
+    <script src="cloud.js"></script>
+    <script src="admin.js"></script>
+</body>
+</html>

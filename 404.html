@@ -14,7 +14,7 @@
     <link rel="apple-touch-icon" href="apple-touch-icon.png" />
     <link rel="stylesheet" crossorigin href="assets/index-BcOJcP35.css" />
     <link rel="stylesheet" href="navbar.css" />
-    <script type="module" crossorigin src="assets/index-D7vwaEw2.js"></script>
+    <link rel="stylesheet" href="planner-sync.css" />
     <script src="navbar.js" defer></script>
   </head>
   <body>
@@ -38,10 +38,16 @@
         </div>
 
         <div class="cvl-nav-right">
-          <a href="https://courses.labs.cosmospark.org/account.html" class="cvl-icon-btn" aria-label="Account" title="Account">
+          <a href="account.html" class="cvl-icon-btn" aria-label="Account" title="Account">
             <svg viewBox="0 0 24 24" aria-hidden="true">
               <path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"></path>
               <circle cx="12" cy="7" r="4"></circle>
+            </svg>
+          </a>
+          <a href="admin.html" class="cvl-icon-btn" aria-label="Admin" title="Admin">
+            <svg viewBox="0 0 24 24" aria-hidden="true">
+              <path d="M20 13c0 5-3.5 7.5-7.66 8.95a1 1 0 0 1-.67-.01C7.5 20.5 4 18 4 13V6a1 1 0 0 1 1-1c2 0 4.5-1.2 6.24-2.72a1.17 1.17 0 0 1 1.52 0C14.51 3.81 17 5 19 5a1 1 0 0 1 1 1z"></path>
+              <path d="m9 12 2 2 4-4"></path>
             </svg>
           </a>
           <div class="cvl-cart-wrapper">
@@ -60,9 +66,18 @@
 
     <div id="root"></div>
 
+    <a class="cvl-sync-pill" id="cvlSyncPill" href="account.html" data-state="checking" title="Account sync">
+      <span class="cvl-sync-dot"></span>
+      <span class="cvl-sync-text">Checking sync…</span>
+    </a>
+
     <!-- ===== CodeVent Labs footer ===== -->
     <footer class="cvl-footer">
-      <p>CodeVent Labs · <a href="https://labs.cosmospark.org">labs.cosmospark.org</a> · <a href="https://courses.labs.cosmospark.org/account.html">Accounts</a> · <a href="https://courses.labs.cosmospark.org/install.html">Install the app</a></p>
+      <p>CodeVent Labs · <a href="https://labs.cosmospark.org">labs.cosmospark.org</a> · <a href="account.html">Account</a> · <a href="admin.html">Admin</a> · <a href="https://courses.labs.cosmospark.org/install.html">Install the app</a></p>
     </footer>
+
+    <!-- Account sync runs first, then it starts the planner bundle. -->
+    <script src="cloud.js"></script>
+    <script src="planner-sync.js"></script>
   </body>
 </html>
