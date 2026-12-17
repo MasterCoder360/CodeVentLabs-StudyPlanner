@@ -490,6 +490,7 @@ const OAUTH_ERRORS = {
 async function init() {
     hydrateIcons();
     eyeBtn.appendChild(iconEl('eye'));
+    const wantsSignup = location.hash === '#signup';
     setMode('login');
 
     try {
@@ -498,6 +499,8 @@ async function init() {
     renderSocialButtons();
 
     const action = readHash();
+
+    if (wantsSignup && !action) setMode('signup');
 
     if (action && action.kind === 'reset') {
         showResetPanel(action.token);

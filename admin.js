@@ -335,7 +335,7 @@ if (composeForm) {
 const ROLE_LABELS = [
     ['learner', 'Learner'],
     ['student', 'Student'],
-    ['teacher', 'Teacher'],
+    ['teacher', 'Teacher (classroom)'],
 ];
 
 function eduCell(user) {

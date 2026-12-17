@@ -6,6 +6,7 @@
     <meta name="theme-color" content="#03605b" />
     <title>Study Planner | CodeVent Labs</title>
     <meta name="description" content="Spread your studying across the days before each test. A CodeVent Labs study planner." />
+    <script>if (/[?&]embed=1/.test(location.search)) document.documentElement.classList.add('cvl-embed');</script>
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet" />
@@ -13,16 +14,17 @@
     <link rel="icon" type="image/svg+xml" href="favicon.svg" />
     <link rel="apple-touch-icon" href="apple-touch-icon.png" />
     <link rel="stylesheet" crossorigin href="assets/index-BcOJcP35.css" />
-    <link rel="stylesheet" href="navbar.css" />
-    <link rel="stylesheet" href="planner-sync.css" />
-    <script src="navbar.js" defer></script>
+    <link rel="stylesheet" href="navbar.css?v=3" />
+    <link rel="stylesheet" href="planner-sync.css?v=3" />
+    <script src="navbar.js?v=3" defer></script>
   </head>
   <body>
     <!-- ===== CodeVent Labs navbar ===== -->
     <nav class="cvl-navbar" id="cvlNavbar" aria-label="CodeVent Labs">
       <div class="cvl-navbar-inner">
         <div class="cvl-nav-left">
-          <a href="https://labs.cosmospark.org" class="cvl-nav-link">Home</a>
+          <a href="/" class="cvl-nav-link">Classroom</a>
+          <a href="planner.html" class="cvl-nav-link">Planner</a>
           <a href="https://courses.labs.cosmospark.org/" class="cvl-nav-link">Courses</a>
           <a href="https://courses.labs.cosmospark.org/install.html" class="cvl-nav-link">Install</a>
           <a href="https://courses.labs.cosmospark.org/city.html" class="cvl-nav-link">City</a>
@@ -73,11 +75,11 @@
 
     <!-- ===== CodeVent Labs footer ===== -->
     <footer class="cvl-footer">
-      <p>CodeVent Labs · <a href="https://labs.cosmospark.org">labs.cosmospark.org</a> · <a href="account.html">Account</a> · <a href="admin.html">Admin</a> · <a href="https://courses.labs.cosmospark.org/install.html">Install the app</a></p>
+      <p>CodeVent Labs · <a href="/">Classroom</a> · <a href="planner.html">Planner</a> · <a href="account.html">Account</a> · <a href="admin.html">Admin</a> · <a href="https://courses.labs.cosmospark.org/install.html">Install the app</a></p>
     </footer>
 
     <!-- Account sync runs first, then it starts the planner bundle. -->
-    <script src="cloud.js"></script>
-    <script src="planner-sync.js"></script>
+    <script src="cloud.js?v=3"></script>
+    <script src="planner-sync.js?v=3"></script>
   </body>
 </html>

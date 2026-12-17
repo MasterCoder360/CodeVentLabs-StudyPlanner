@@ -231,6 +231,10 @@ const CLOUD = (() => {
             return request('/api/edu/join', { method: 'POST', body: { code } });
         },
 
+        async classmates() {
+            return request('/api/classmates');
+        },
+
         async teacherOverview(options) {
             const opts = options || {};
             const params = new URLSearchParams();

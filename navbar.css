@@ -267,6 +267,21 @@
     }
 }
 
+/* ---------- Embedded planner (Classroom Planner tab) ---------- */
+.cvl-embed .cvl-navbar,
+.cvl-embed .cvl-footer,
+.cvl-embed .cvl-sync-pill {
+    display: none !important;
+}
+
+.cvl-embed #root {
+    margin-top: 0 !important;
+}
+
+.cvl-embed body {
+    background: #FFFFFF;
+}
+
 /* ---------- Print ---------- */
 @media print {
     .cvl-navbar,

@@ -21,7 +21,7 @@
 (function () {
     const PLANNER_KEY = 'study-planner:v2';
     const META_KEY = 'cvl_planner_local_v1';
-    const APP_SRC = 'assets/index-D7vwaEw2.js';
+    const APP_SRC = 'assets/planner-app.js';
 
     let ready = false;
     let hooked = false;

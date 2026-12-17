@@ -12,10 +12,10 @@
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet" />
-    <link rel="stylesheet" href="navbar.css">
-    <link rel="stylesheet" href="account.css">
-    <link rel="stylesheet" href="admin.css">
-    <link rel="stylesheet" href="pages.css">
+    <link rel="stylesheet" href="navbar.css?v=3">
+    <link rel="stylesheet" href="account.css?v=3">
+    <link rel="stylesheet" href="admin.css?v=3">
+    <link rel="stylesheet" href="pages.css?v=3">
 </head>
 <body class="account-page admin-page">
 
@@ -23,7 +23,8 @@
     <nav class="cvl-navbar" id="cvlNavbar" aria-label="CodeVent Labs">
         <div class="cvl-navbar-inner">
             <div class="cvl-nav-left">
-                <a href="https://labs.cosmospark.org" class="cvl-nav-link">Home</a>
+                <a href="/" class="cvl-nav-link">Classroom</a>
+                <a href="planner.html" class="cvl-nav-link">Planner</a>
                 <a href="https://courses.labs.cosmospark.org/" class="cvl-nav-link">Courses</a>
                 <a href="https://courses.labs.cosmospark.org/install.html" class="cvl-nav-link">Install</a>
                 <a href="https://courses.labs.cosmospark.org/city.html" class="cvl-nav-link">City</a>
@@ -70,7 +71,7 @@
         <header class="account-hero">
             <div class="account-hero-icon" data-icon="shield-check"></div>
             <h1>Admin</h1>
-            <p>Accounts, sign-ups and study plans across CodeVent Labs.</p>
+            <p>Accounts, teacher mode, classes and study plans across CodeVent Labs.</p>
         </header>
 
         <p class="account-loading" id="adminLoading">
@@ -112,6 +113,7 @@
                     <div>
                         <h2 class="card-title">Accounts</h2>
                         <p class="admin-sub" id="adminCount"></p>
+                        <p class="admin-sub">Set an account to Teacher under EDU role to turn on teacher mode. Set it to Student and pick a teacher to put it in a class.</p>
                     </div>
                     <input class="admin-search" id="adminSearch" type="search"
                            placeholder="Search name or email" aria-label="Search accounts"
@@ -128,7 +130,7 @@
                                 <th scope="col" class="num">Subjects</th>
                                 <th scope="col">Plan saved</th>
                                 <th scope="col">Status</th>
-                                <th scope="col">EDU role</th>
+                                <th scope="col">Mode / role</th>
                                 <th scope="col">Give / take</th>
                             </tr>
                         </thead>
@@ -156,7 +158,7 @@
             </div>
 
             <p class="account-back">
-                <a href="account.html">Your own account</a> · <a href="/">Study Planner</a>
+                <a href="account.html">Your own account</a> · <a href="/">Classroom</a> · <a href="planner.html">Study Planner</a>
             </p>
         </section>
 
@@ -184,12 +186,12 @@
 
     <!-- ===== CodeVent Labs footer ===== -->
     <footer class="cvl-footer">
-        <p>CodeVent Labs · <a href="https://labs.cosmospark.org">labs.cosmospark.org</a> · <a href="account.html">Account</a> · <a href="admin.html">Admin</a> · <a href="https://courses.labs.cosmospark.org/install.html">Install the app</a></p>
+        <p>CodeVent Labs · <a href="/">Classroom</a> · <a href="planner.html">Planner</a> · <a href="account.html">Account</a> · <a href="admin.html">Admin</a> · <a href="https://courses.labs.cosmospark.org/install.html">Install the app</a></p>
     </footer>
 
-    <script src="icons.js"></script>
-    <script src="navbar.js"></script>
-    <script src="cloud.js"></script>
-    <script src="admin.js"></script>
+    <script src="icons.js?v=3"></script>
+    <script src="navbar.js?v=3"></script>
+    <script src="cloud.js?v=3"></script>
+    <script src="admin.js?v=3"></script>
 </body>
 </html>

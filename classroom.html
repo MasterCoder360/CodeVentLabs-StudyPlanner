@@ -1,0 +1,138 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Classroom | CodeVent Labs</title>
+    <meta name="description" content="CodeVent Labs Classroom: classes, classwork, announcements, teacher mode and the Study Planner in one place.">
+    <link rel="icon" href="favicon.ico" sizes="any">
+    <link rel="icon" href="favicon.svg" type="image/svg+xml">
+    <link rel="apple-touch-icon" href="apple-touch-icon.png">
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+    <link rel="stylesheet" href="navbar.css?v=3">
+    <link rel="stylesheet" href="account.css?v=3">
+    <link rel="stylesheet" href="pages.css?v=3">
+    <link rel="stylesheet" href="classroom.css?v=3">
+</head>
+<body class="classroom-page">
+
+    <!-- ===== CodeVent Labs navbar ===== -->
+    <nav class="cvl-navbar" id="cvlNavbar" aria-label="CodeVent Labs">
+        <div class="cvl-navbar-inner">
+            <div class="cvl-nav-left">
+                <a href="/" class="cvl-nav-link">Classroom</a>
+                <a href="planner.html" class="cvl-nav-link">Planner</a>
+                <a href="https://courses.labs.cosmospark.org/" class="cvl-nav-link">Courses</a>
+                <a href="https://courses.labs.cosmospark.org/install.html" class="cvl-nav-link">Install</a>
+                <a href="https://courses.labs.cosmospark.org/city.html" class="cvl-nav-link">City</a>
+                <a href="https://labs.cosmospark.org" class="cvl-nav-link">View More</a>
+                <a href="https://labs.cosmospark.org" class="cvl-nav-link">Our Goal</a>
+            </div>
+
+            <div class="cvl-logo">
+                <a href="/" aria-label="Classroom home">
+                    <img src="navlogo.png" alt="CodeVent Labs" class="cvl-logo-default" id="cvlLogoDefault" />
+                    <img src="navlogo2.png" alt="CodeVent Labs" class="cvl-logo-scrolled" id="cvlLogoScrolled" />
+                </a>
+            </div>
+
+            <div class="cvl-nav-right">
+                <a href="account.html" class="cvl-icon-btn" aria-label="Account" title="Account">
+                    <svg viewBox="0 0 24 24" aria-hidden="true">
+                        <path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"></path>
+                        <circle cx="12" cy="7" r="4"></circle>
+                    </svg>
+                </a>
+                <a href="admin.html" class="cvl-icon-btn" aria-label="Admin" title="Admin">
+                    <svg viewBox="0 0 24 24" aria-hidden="true">
+                        <path d="M20 13c0 5-3.5 7.5-7.66 8.95a1 1 0 0 1-.67-.01C7.5 20.5 4 18 4 13V6a1 1 0 0 1 1-1c2 0 4.5-1.2 6.24-2.72a1.17 1.17 0 0 1 1.52 0C14.51 3.81 17 5 19 5a1 1 0 0 1 1 1z"></path>
+                        <path d="m9 12 2 2 4-4"></path>
+                    </svg>
+                </a>
+                <div class="cvl-cart-wrapper">
+                    <button class="cvl-icon-btn" type="button" aria-label="Cart" title="Cart">
+                        <svg viewBox="0 0 24 24" aria-hidden="true">
+                            <circle cx="9" cy="21" r="1"></circle>
+                            <circle cx="20" cy="21" r="1"></circle>
+                            <path d="M1 1h4l2.68 13.39a2 2 0 0 0 2 1.61h9.72a2 2 0 0 0 2-1.61L23 6H6"></path>
+                        </svg>
+                    </button>
+                    <span class="cvl-cart-count">0</span>
+                </div>
+            </div>
+        </div>
+    </nav>
+
+    <main class="classroom-wrap">
+
+        <!-- ===== SIGNED OUT ===== -->
+        <section id="classroomSignedOut" class="hidden">
+            <header class="account-hero">
+                <div class="account-hero-icon" data-icon="users"></div>
+                <h1>CodeVent Labs Classroom</h1>
+                <p>Classes, classwork and announcements, with the Study Planner built in. Sign in with your CodeVent Labs account to start.</p>
+            </header>
+
+            <div class="cr-landing-actions">
+                <a class="btn-primary" href="account.html">SIGN IN</a>
+                <a class="btn-secondary" href="account.html#signup">CREATE ACCOUNT</a>
+            </div>
+
+            <div class="cr-feature-grid">
+                <article class="cr-feature">
+                    <div class="cr-feature-icon" data-icon="users"></div>
+                    <h2>Classroom</h2>
+                    <p>Teachers make classes and share a class code. Students join with the code and see their class in one place.</p>
+                </article>
+                <article class="cr-feature">
+                    <div class="cr-feature-icon" data-icon="book"></div>
+                    <h2>Classwork and stream</h2>
+                    <p>Post announcements, give classwork with a due date, and follow each student's progress.</p>
+                </article>
+                <article class="cr-feature">
+                    <div class="cr-feature-icon" data-icon="calculator"></div>
+                    <h2>Study Planner</h2>
+                    <p>Plan sessions for each test, track readiness and subjects, and save the plan to the same account.</p>
+                </article>
+            </div>
+        </section>
+
+        <p class="account-loading hidden" id="classroomLoading">
+            <span data-icon="loader-circle"></span> Loading your classroom…
+        </p>
+
+        <p class="form-error cr-error hidden" id="classroomError" role="alert"></p>
+
+        <!-- ===== SIGNED IN ===== -->
+        <section id="classroomApp" class="hidden">
+            <header class="cr-top">
+                <div>
+                    <p class="cr-kicker">CodeVent Labs Classroom</p>
+                    <h1 id="crGreeting">Welcome</h1>
+                    <p class="cr-sub" id="crSub"></p>
+                </div>
+                <div class="cr-top-actions">
+                    <span class="badge good" id="crRoleBadge"></span>
+                    <a class="btn-secondary" href="account.html"><span data-icon="user"></span> ACCOUNT</a>
+                    <a class="btn-secondary" id="crAdminLink" href="admin.html" hidden><span data-icon="shield-check"></span> ADMIN</a>
+                </div>
+            </header>
+            <div id="crPanels"></div>
+        </section>
+    </main>
+
+    <!-- ===== CodeVent Labs footer ===== -->
+    <footer class="cvl-footer">
+        <p>CodeVent Labs · <a href="/">Classroom</a> · <a href="planner.html">Planner</a> · <a href="account.html">Account</a> · <a href="admin.html">Admin</a> · <a href="https://courses.labs.cosmospark.org/install.html">Install the app</a></p>
+    </footer>
+
+    <script src="icons.js?v=3"></script>
+    <script src="navbar.js?v=3"></script>
+    <script src="cloud.js?v=3"></script>
+    <script src="planner-sync.js?v=3"></script>
+    <script src="lesson-catalog.js?v=3"></script>
+    <script src="classroom.js?v=3"></script>
+</body>
+</html>
